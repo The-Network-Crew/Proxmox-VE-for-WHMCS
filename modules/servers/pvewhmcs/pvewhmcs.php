@@ -550,10 +550,12 @@ function pvewhmcs_CreateAccount($params) {
 		} catch (PVE2_Exception $e) {
 			// Record the error in WHMCS's module log.
 			if (Capsule::table('mod_pvewhmcs')->where('id', '1')->value('debug_mode') == 1) {
+				$log_params = $params;
+				unset($log_params['serverpassword']);
 				logModuleCall(
 					'pvewhmcs',
 					__FUNCTION__,
-					$params,
+					$log_params,
 					$e->getMessage() . $e->getTraceAsString()
 				);
 			}
@@ -648,10 +650,12 @@ function pvewhmcs_TestConnection(array $params) {
 		}
 	} catch (Exception $e) {
 		// Record the error in WHMCS's module log
+		$log_params = $params;
+		unset($log_params['serverpassword']);
 		logModuleCall(
 			'pvewhmcs',
 			__FUNCTION__,
-			$params,
+			$log_params,
 			$e->getMessage(),
 			$e->getTraceAsString()
 		);
