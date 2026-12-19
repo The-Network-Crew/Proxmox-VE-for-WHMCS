@@ -1,6 +1,14 @@
 # Changelog
 All notable changes to Proxmox VE for WHMCS will be documented in this file.
 
+## [1.3.6] - 2026-12-19 - _"Holiday Tidy-up"_
+
+### 💅 Polish
+- Port 8006 by default: Every connection (#195) 
+- vm_ -> pve_ references throughout code (#195)
+- Client Area: Loads nicely during error (#195)
+- Suspend/Terminate: More reliable tasks (#195)
+
 ## [1.3.5] - 2026-05-13 - _"Ports and Consoles"_
 
 ### 🚀 Feature
