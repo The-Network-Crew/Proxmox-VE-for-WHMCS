@@ -16,6 +16,8 @@ This document seeks to say "cheers", "many thanks" & "love your work" to the peo
 - [@jdomenechg](https://github.com/jdomenechg)
 - [@cl0secall](https://github.com/cl0secall)
 - [@muhsayd](https://github.com/muhsayd)
+- [@souzadavi](https://github.com/souzadavi)
+- [@bastrian](https://github.com/bastrian)
 
 ## Why not make it even better?
 

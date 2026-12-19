@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to Proxmox VE for WHMCS will be documented in this file.
 
+## [1.3.7] - 2026-12-19 - _"Server Password"_
+
+### 💅 Polish
+- Server Password: Decode before API Call (#204)
+- Server Password: Keep out of Module Log (#213)
+
 ## [1.3.6] - 2026-12-19 - _"Holiday Tidy-up"_
 
 ### 💅 Polish
