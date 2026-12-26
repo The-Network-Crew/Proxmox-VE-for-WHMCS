@@ -8,7 +8,7 @@
     If you have proven and public git-logged experience, or similar, please say g'day.
     
     Please note: We are only looking for high-quality applicants with spare time.
-    As it stands, we won't have much spare dev time for this Module in 2026.
+    As it stands, we won't have much spare dev time for this Module in 2027.
 
 - Configure VM/CT plans with custom CPU/RAM/VLAN/On-boot/Bandwidth/etc
 - Automatically Provision VMs & CTs in **Proxmox VE** from **WHMCS** easily
@@ -18,7 +18,8 @@
 - Leverage the power of QEMU & LXC with PVE's convenience
 - Import existing VM/CT Guest from Proxmox into WHMCS
 - Choose PVE VMID start & integrate to your schema
-- 128GB+ RAM & 128+ CPU cores per Guest!
+- 128GB+ RAM & 128+ CPU cores per Guest
+- Monitor PVE nodes in the Admin Area
 
 https://github.com/The-Network-Crew/Proxmox-VE-for-WHMCS/
 
@@ -27,7 +28,7 @@ https://github.com/The-Network-Crew/Proxmox-VE-for-WHMCS/
 <img alt="Client Area GUI showing management of a powered-on Guest, after the Statistics action has been clicked resulting in the graphs at the bottom." src="_images/zVMclientGUI.png">
 
 > [!IMPORTANT]  
-> Nodes must be using RRD `PVE-$TYPE-9.0` format. You can use `proxmox-rrd-migration-tool` to migrate.
+> Nodes must be using RRD `PVE-$TYPE-9.0` format. **You can use `proxmox-rrd-migration-tool` to migrate.**
 > 
 > Old RRD Dir for VMs: `/var/lib/rrdcached/db/pve2-vm/` <br>
 > New RRD Dir for VMs: `/var/lib/rrdcached/db/pve-vm-9.0/`
@@ -52,13 +53,13 @@ https://github.com/The-Network-Crew/Proxmox-VE-for-WHMCS/
 
 # 🎯 MODULE: System Requirements (PVE/WHMCS)
 
-- **(WHMCS)** v8.x.x stable (HTTPS)
+- **(WHMCS)** v8/v9 stable (HTTPS)
 - **(NET)** WAN Access: WHMCS to PVE
 - **(VNC)** Special Requirements: PTR, etc.
 - **(PHP)** v8.x.x (latest stable version)
 - **(PHP)** max_execution_time = 300
 - **(Proxmox)** 2 users (API & VNC)
-- **(Proxmox)** VE v8.4/v9 (latest)
+- **(Proxmox)** VE v9.x (latest)
 
 Please note specific VNC & Network requirements below - read 100% of the README.md. :-)
 
@@ -124,7 +125,7 @@ Configured in the _Module_ as detailed below, once you've added/restricted it in
 
 After forking the module, we considered how to improve security of Console Tunneling via WHMCS. We decided to implement a routing method which uses a secondary user in Proxmox VE with very restrictive permissions. 
 
-**This is due to be re-built again in 2026 to further enhance security.**
+**This is due to be re-built again in 2027 to further enhance security.**
 
 ### How to offer VNC via WHMCS Client Area!
 
@@ -178,7 +179,9 @@ Once you have it configured, clicking noVNC in Client Area provides direct link 
 > Load noVNC with `logging=debug` added to the query string, ie. `vnc.html?logging=debug`<br>
 > _Or in Settings change Logging to debug-level, then open JS Console before reloading noVNC._
 > 
-> Typically, 401 No Ticket from PVE (1006 Connection Closed via noVNC) is due to cross-domain attempts being made, ie. WHMCS on domain1.com and PVE on domain2.com. You must use subdomains on the same Domain, with PTR, etc - else it won't work. **Please take the time to read this documentation.**
+> Typically, 401 No Ticket from PVE (1006 Connection Closed via noVNC) is due to cross-domain attempts being made, ie. WHMCS on domain1.com and PVE on domain2.com. You must use subdomains on the same Domain, with PTR, etc - else it won't work.
+>
+> **Please take the time to read all of this documentation, thank you.**
 
 ## 🌐 3. Networking: IPv4 Pools, IPv6, vmbr/SDN
 
@@ -192,7 +195,7 @@ Note that VNC may be problematic without work due to the strict requirements int
 
 #### Existing Guest Imports from PVE
 
-Take note that during the Guest Import process, there is no association ensured to an IP Pool, rather we take your inputs and use them verbatim due to existing/current nature of the Guest's configuration.
+Take note that during the Guest Import process, there is no association ensured to an IP Pool - rather we take your inputs and use them verbatim due to existing/current nature of the Guest's configuration.
 
 ### IPv6: SLAAC default (via 2nd vNIC)
 
@@ -209,6 +212,8 @@ This depends on your configuration on the PVE Host/s - bridge (vmbr0 etc) or sof
 
 - **If normal (bridged)** - use `vmbr` as the Network, then use `0` as the Interface ID - this makes up `vmbr0`.
 - **If SDN (Software Defined Network)** - use SDN Name for Network, leave Interface ID blank (= no suffix).
+
+You also need to ensure that the **Plan** is also set with the correct Net Mode, for instance: `bridge`
 
 ## ⚙️ 4. VM/CT PLANS: Setting everything up
 
